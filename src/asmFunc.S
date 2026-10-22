@@ -7,8 +7,7 @@
  * to show you how to create a global variable in assembly that 
  C can access. */
 .global myAsmData
-myAsmData:
-    .word 0xDEADBEEF
+myAsmData: .word 0xDEADBEEF   
  
 .global nameStr
 .type nameStr,%gnu_unique_object
@@ -29,7 +28,6 @@ nameStrPtr: .word nameStr   /* Assign the mem loc of nameStr to nameSrPtr */
  * See platformio.ini for locations */
 
 /* .text */
-
 .section .lab_text, "ax", %progbits
 
 .align
@@ -37,7 +35,6 @@ nameStrPtr: .word nameStr   /* Assign the mem loc of nameStr to nameSrPtr */
 /* Tell the assembler to allow both 16b and 32b extended Thumb instructions */
 .syntax unified
 
-    
 /********************************************************************
 function name: asmFunc
 function description:
@@ -64,9 +61,13 @@ asmFunc:
     /* save the caller's registers, as required by the ARM calling convention */
     push {r4-r11,LR}
     
-    /* Lets study these lines in class. Can we predict the values of APSR
-     * and the general purpose registers???    */
-    subs r0,r0,r0  /* What will r0 be? How about the APSR? */
+    /* NOTE: The flags register goes by different names, 
+     * depending on the toolchain. "XPSR", CPSR", and "APSR"
+      * all refer to the flags register.
+     * Can we predict the values of XPSR
+     * and the general purpose registers???    
+     */
+    subs r0,r0,r0  /* What will r0 be? How about the XPSR? */
     movs r0,0b10110100 
     mov  r1,0
     movs r1,1
