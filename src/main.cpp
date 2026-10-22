@@ -1,0 +1,97 @@
+/*******************************************************************************
+  Main Source File
+
+  Company:
+    Microchip Technology Inc.
+
+  File Name:
+    main.c
+
+  Summary:
+    This file contains the "main" function for a project. It is intended to
+    be used as the starting point for CISC-211 Curiosity Nano Board
+    programming projects. After initializing the hardware, it will
+    go into a 0.5s loop that calls an assembly function specified in a separate
+    .s file. It will print the iteration number and the result of the assembly 
+    function call to the serial port.
+    As an added bonus, it will toggle the LED on each iteration
+    to provide feedback that the code is actually running.
+  
+    NOTE: PC serial port MUST be set to 115200 rate.
+
+  Description:
+    This file contains the "main" function for a project.  The
+    "main" function calls the "SYS_Initialize" function to initialize the state
+    machines of all modules in the system
+ *******************************************************************************/
+
+
+// *****************************************************************************
+// *****************************************************************************
+// Section: Included Files
+// *****************************************************************************
+// *****************************************************************************
+
+#include <Arduino.h>
+
+// VB COMMENT:
+// The ARM calling convention permits the use of up to 4 registers, r0-r3
+// Define the functions and variables in the student's assembly code
+
+extern "C"
+{
+    // Function signature
+    extern int32_t asmFunc(int32_t, int32_t);
+    // The nameStr variable is defined in the assembly code. Students will 
+    // modify it in their assembly code, and we will check to see if it changed.
+    extern uint32_t nameStrPtr;
+}
+
+void setup() 
+{
+  // put your setup code here, to run once:
+  // Initialize the USB Serial connection
+  Serial.begin(115200);
+  
+  // Wait up to 30 seconds for the Serial Monitor to be opened on your PC
+  while (!Serial && millis() < 30000); 
+
+  Serial.println("--- Arduino Uno R4 Assembly Serial Port Opened ---");
+
+}
+
+
+// Toggle the state of the built-in LED instantly
+void toggleLED(void)
+{
+    digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+}
+
+
+
+
+// *****************************************************************************
+// *****************************************************************************
+// Section: Main Entry Point
+// *****************************************************************************
+// *****************************************************************************
+void loop(void)
+{
+    // Toggle the LED to show we're running a new test case
+    toggleLED();
+
+    // set the input values
+    int32_t inp1 = 1;
+    int32_t inp2 = 7;
+
+    // !!!! THIS IS WHERE YOUR ASSEMBLY LANGUAGE PROGRAM GETS CALLED!!!!
+    // Call our assembly function defined in file asmFunc.S
+    int32_t result = asmFunc(inp1, inp2);
+    
+    // studens should set a breakpoint in the assembly code, so execution should
+    // never reach this point.
+}
+/*******************************************************************************
+ End of File
+*/
+
