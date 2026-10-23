@@ -45,7 +45,16 @@ extern "C"
     // The nameStr variable is defined in the assembly code. Students will 
     // modify it in their assembly code, and we will check to see if it changed.
     extern uint32_t nameStrPtr;
+    extern "C" uint32_t __lab_data_load[], __lab_data_start[], __lab_data_end[];
 }
+
+__attribute__((constructor))
+static void lab_data_init() 
+{
+    uint32_t *s = __lab_data_load, *d = __lab_data_start;
+    while (d < __lab_data_end) *d++ = *s++;
+}
+
 
 void setup() 
 {

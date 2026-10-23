@@ -64,7 +64,8 @@ asmFunc:
     /* save the caller's registers, as required by the ARM calling convention */
     push {r4-r11,LR}
     
-    /* Lets study these lines in class. Can we predict the values of APSR
+    /* Lets study these lines in class. 
+     * Can we predict the values of XPSR
      * and the general purpose registers???    */
     subs r0,r0,r0  /* What will r0 be? How about the APSR? */
     movs r0,0b10110100 
@@ -81,7 +82,9 @@ asmFunc:
     movs r2, 0
     movs r3, 0x80000000
     adds r4, r3, r3  
-       
+
+    // LDR r5, =myAsmData
+    // LDR r6, [r5]   
     /* restore the caller's registers, as required by the 
      * ARM calling convention 
      */
