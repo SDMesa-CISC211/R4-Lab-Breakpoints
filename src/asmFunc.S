@@ -59,9 +59,11 @@ where:
 ********************************************************************/    
 .global asmFunc
 .type asmFunc,%function
+.thumb_func
 asmFunc:   
 
     /* save the caller's registers, as required by the ARM calling convention */
+    nop  /* keeps the debugger from skipping the push when you break here */
     push {r4-r11,LR}
     
     /* Lets study these lines in class. 
