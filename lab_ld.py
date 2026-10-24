@@ -1,3 +1,7 @@
+# script to force custom linker file to be used, rather than
+# the default fsp.ld file
+# VB - 2026/10/24
+#
 Import("env")
 import os, re
 

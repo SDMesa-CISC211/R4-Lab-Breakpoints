@@ -3,18 +3,19 @@
 # if we have to fall back to SWD programming to avoid disconnecting and
 # reconnecting the board after each debug session. Several reasons I'm not
 # going this route immediately:
-# 1) it requires a manual command to re-flash the chip.
-# 2) students will have to remember to rebuild their code after each change,
+# 1) It requires a manual command to re-flash the chip.
+# 2) Students will have to remember to rebuild their code after each change,
 #    because that won' happen automatically when starting a debug session
-# 3) he students may still need to press the reset button after re-flashing
+# 3) The students may still need to press the reset button after re-flashing
 #    because the code may have already passed breakpoints and prints by
 #    the time the debugger attaches. Pressing the reset button restarts
 #    the code from scratch.
 # See notes at the end, for other steps and info.
 #
+# VB - 2026/10/24
 #
 
-import("env")
+Import("env")
 from SCons.Script import COMMAND_LINE_TARGETS
 import subprocess
 
