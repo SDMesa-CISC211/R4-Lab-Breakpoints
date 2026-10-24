@@ -28,8 +28,6 @@ nameStrPtr: .word nameStr   /* Assign the mem loc of nameStr to nameSrPtr */
  * regardless of compiler and other differences.
  * See platformio.ini for locations */
 
-/* .text */
-
 .section .lab_text, "ax", %progbits
 
 .align
