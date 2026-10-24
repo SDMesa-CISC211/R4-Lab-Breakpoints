@@ -1,5 +1,14 @@
 /*
                   Linker File for Renesas FSP
+
+                  This linker file was created for CISC-211
+                  labs. It defines the lab_text and lab_data
+                  sections at fixed locations so that students get
+                  repeatble, predictable results when looking up
+                  code and data addresses. And it allows us to
+                  use known good values when checking their lab quiz
+                  responses.
+                  VB - 2026-10-23
 */
 
 INCLUDE memory_regions.ld
