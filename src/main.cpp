@@ -97,7 +97,7 @@ void loop(void)
     // Call our assembly function defined in file asmFunc.S
     int32_t result = asmFunc(inp1, inp2);
     
-    // studens should set a breakpoint in the assembly code, so execution should
+    // students should set a breakpoint in the assembly code, so execution should
     // never reach this point.
 }
 /*******************************************************************************
