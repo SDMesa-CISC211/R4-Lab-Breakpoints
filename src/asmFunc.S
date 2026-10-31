@@ -67,7 +67,7 @@ asmFunc:
     /* Lets study these lines in class. 
      * Can we predict the values of XPSR
      * and the general purpose registers???    */
-    subs r0,r0,r0  /* What will r0 be? How about the APSR? */
+    subs r0,r0,r0  /* What will r0 be? How about the xPSR? */
     movs r0,0b10110100 
     mov  r1,0
     movs r1,1
