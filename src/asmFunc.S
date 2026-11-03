@@ -80,9 +80,10 @@ asmFunc:
     movs r2, 0
     movs r3, 0x80000000
     adds r4, r3, r3  
+       
+    ldr r5, =myAsmData
+    ldr r6, [r5]  /* load the value of myAsmData */
 
-    // LDR r5, =myAsmData
-    // LDR r6, [r5]   
     /* restore the caller's registers, as required by the 
      * ARM calling convention 
      */
