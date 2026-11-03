@@ -1,28 +1,27 @@
 /*******************************************************************************
   Main Source File
 
-  Company:
-    Microchip Technology Inc.
+  Authors:
+    Vito Bica
+    Adrienne Milner
 
   File Name:
-    main.c
+    main.cpp
 
   Summary:
     This file contains the "main" function for a project. It is intended to
-    be used as the starting point for CISC-211 Curiosity Nano Board
+    be used as the starting point for CISC-211 Arduino Uno R4 WiFi
     programming projects. After initializing the hardware, it will
-    go into a 0.5s loop that calls an assembly function specified in a separate
-    .s file. It will print the iteration number and the result of the assembly 
-    function call to the serial port.
+    test the student's assembly code by calling the function multiple times
+    with different inputs, and evaluating the results for each test case.
     As an added bonus, it will toggle the LED on each iteration
     to provide feedback that the code is actually running.
   
     NOTE: PC serial port MUST be set to 115200 rate.
 
   Description:
-    This file contains the "main" function for a project.  The
-    "main" function calls the "SYS_Initialize" function to initialize the state
-    machines of all modules in the system
+    The Arduino equivalent of main() is the loop() function. That function,
+    along with other supporting functions, is defined in this file.
  *******************************************************************************/
 
 
@@ -45,7 +44,17 @@ extern "C"
     // The nameStr variable is defined in the assembly code. Students will 
     // modify it in their assembly code, and we will check to see if it changed.
     extern uint32_t nameStrPtr;
+    extern "C" uint32_t __lab_data_load[], __lab_data_start[], __lab_data_end[];
 }
+
+// This constructor copies the initialized data from flash to RAM before main() is called.
+__attribute__((constructor))
+static void lab_data_init() 
+{
+    uint32_t *s = __lab_data_load, *d = __lab_data_start;
+    while (d < __lab_data_end) *d++ = *s++;
+}
+
 
 void setup() 
 {
@@ -88,7 +97,7 @@ void loop(void)
     // Call our assembly function defined in file asmFunc.S
     int32_t result = asmFunc(inp1, inp2);
     
-    // studens should set a breakpoint in the assembly code, so execution should
+    // students should set a breakpoint in the assembly code, so execution should
     // never reach this point.
 }
 /*******************************************************************************
