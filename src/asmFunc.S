@@ -27,6 +27,7 @@ nameStrPtr: .word nameStr   /* Assign the mem loc of nameStr to nameSrPtr */
  * regardless of compiler and other differences.
  * See platformio.ini for locations */
 
+/* this replaces the usual .text directive to force code placement at a specific mem location. */
 .section .lab_text, "ax", %progbits
 
 .align
@@ -61,8 +62,12 @@ asmFunc:
     /* save the caller's registers, as required by the ARM calling convention */
     nop  /* keeps the debugger from skipping the push when you break here */
     push {r4-r11,LR}
-    
-    /* Lets study these lines in class. 
+
+    /* NOTE: The flags register goes by different names, 
+     * depending on the toolchain. "XPSR", CPSR", and "APSR".
+     * All these names refer to the flags register. 
+     *
+     * Lets study these lines in class. 
      * Can we predict the values of XPSR
      * and the general purpose registers???    */
     subs r0,r0,r0  /* What will r0 be? How about the xPSR? */
@@ -81,8 +86,8 @@ asmFunc:
     movs r3, 0x80000000
     adds r4, r3, r3  
        
-    ldr r5, =myAsmData
-    ldr r6, [r5]  /* load the value of myAsmData */
+    ldr r5, =myAsmData /* load the address of myAsmData into r5 */
+    ldr r6, [r5]  /* load the value stored at mem location myAsmData into r6 */
 
     /* restore the caller's registers, as required by the 
      * ARM calling convention 
